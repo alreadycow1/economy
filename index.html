@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>여수여고 사회과 서논술형 평가 연계 w. 😊쌤 / 편의점 경제 시뮬레이션</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Jua & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Jua"', '"Noto Sans KR"', 'sans-serif'],
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            gsBlue: '#0067B1',
+            gsBlueLight: '#007DC5',
+            gsCyan: '#00A9E0',
+            gsYellow: '#FFC72C',
+            gsIce: '#F0F7FC',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #F0F7FC;
+      background-image: radial-gradient(#CBE4F6 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .font-display {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+    }
+    /* Smooth SVG Curve Transitions */
+    .curve-transition {
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+    .pos-shadow {
+      box-shadow: 0 10px 25px -5px rgba(0, 103, 177, 0.12), 0 8px 10px -6px rgba(0, 169, 224, 0.08);
+    }
+    .btn-bounce:active {
+      transform: translateY(2px) scale(0.98);
+    }
+    /* GS25 Awning Stripe Bar */
+    .gs-awning {
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        #FFFFFF 0px,
+        #FFFFFF 20px,
+        #00A9E0 20px,
+        #00A9E0 40px
+      );
+    }
+    /* Receipt serrated bottom edge */
+    .receipt-edge {
+      background: linear-gradient(135deg, #ffffff 8px, transparent 0) 0 8px,
+                  linear-gradient(-135deg, #ffffff 8px, transparent 0) 0 8px;
+      background-size: 16px 16px;
+      background-repeat: repeat-x;
+      height: 16px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94BFE0;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Navigation / GS25 Storefront Signboard Header -->
+  <header class="bg-gradient-to-r from-[#0067B1] to-[#007DC5] text-white shadow-lg sticky top-0 z-30">
+    <!-- Top Cyan Accent Stripe -->
+    <div class="h-1.5 w-full bg-[#00A9E0]"></div>
+
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col md:flex-row items-center justify-between gap-3">
+      <!-- Brand / Two-line Header -->
+      <div class="flex items-center gap-3.5 w-full md:w-auto">
+        <div class="w-12 h-12 rounded-2xl bg-white text-[#0067B1] flex flex-col items-center justify-center shadow-md border-2 border-[#00A9E0] shrink-0">
+          <span class="text-lg leading-none">🏪</span>
+          <span class="text-[9px] font-black tracking-tighter text-[#0067B1] mt-0.5">GS25</span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-0.5">
+            <p class="text-xs sm:text-sm font-bold text-sky-100 tracking-wide">
+              여수여고 사회과 서논술형 평가 연계 w. 😊쌤
+            </p>
+            <span class="inline-flex items-center gap-1 bg-[#FFC72C] text-[#003E6B] px-2 py-0.5 rounded-full text-[10px] font-black shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+              OPEN 24H
+            </span>
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl tracking-wide text-white drop-shadow-sm leading-tight">
+            편의점 경제 시뮬레이션
+          </h1>
+        </div>
+      </div>
+
+      <!-- Mode Switch Tabs (Overflow-free Responsive Pills) -->
+      <nav class="flex bg-[#004E8A]/45 p-1.5 rounded-2xl gap-1.5 w-full md:w-auto justify-between sm:justify-center backdrop-blur-sm border border-white/20" aria-label="학습 모드 전환">
+        <button id="tab-explore" onclick="switchTab('explore')"
+          class="tab-btn flex-1 md:flex-none min-w-fit whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 bg-[#FFC72C] text-[#003E6B] shadow-sm cursor-pointer">
+          <span>🎮</span><span>놀이방</span><span class="hidden sm:inline text-[11px] opacity-80 font-medium">(자유 탐색)</span>
+        </button>
+        <button id="tab-quiz" onclick="switchTab('quiz')"
+          class="tab-btn flex-1 md:flex-none min-w-fit whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 text-white hover:bg-white/15 cursor-pointer">
+          <span>🎯</span><span>실습장</span><span class="hidden sm:inline text-[11px] opacity-80 font-medium">(미션 퀴즈)</span>
+        </button>
+        <button id="tab-write" onclick="switchTab('write')"
+          class="tab-btn flex-1 md:flex-none min-w-fit whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 text-white hover:bg-white/15 cursor-pointer">
+          <span>📝</span><span>글쓰기</span><span class="hidden sm:inline text-[11px] opacity-80 font-medium">(서·논술형)</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Crisp White & Sky-Blue Awning Stripe -->
+    <div class="gs-awning w-full"></div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ============================================================
+         TAB 1: [놀이방] 자유 탐색 시뮬레이터
+    ============================================================ -->
+    <section id="section-explore" class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        
+        <!-- Left Panel: Convenience Store Event Cards -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 pos-shadow border-2 border-blue-100">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="font-display text-xl text-[#0067B1] flex items-center gap-2">
+                <span>🛒</span> 편의점 이벤트 카드
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">카드를 클릭하면 오른쪽 POS 그래프가 움직여요!</p>
+            </div>
+            <button onclick="resetExplore()"
+              class="btn-bounce px-3 py-1.5 bg-[#F0F7FC] hover:bg-sky-100 text-[#0067B1] rounded-xl text-xs font-bold flex items-center gap-1 transition border border-sky-200 cursor-pointer whitespace-nowrap">
+              <span>🔄</span> 초기화
+            </button>
+          </div>
+          <!-- Event Cards Container -->
+          <div id="event-cards-container" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right Panel: Interactive SVG Graph (GS25 POS Monitor frame) -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 pos-shadow border-2 border-[#00A9E0]/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-[#00A9E0] animate-pulse"></span>
+              <h2 id="explore-graph-title" class="font-display text-xl text-slate-800">
+                현재 상태: 기본 균형 (E)
+              </h2>
+            </div>
+            <!-- Legend -->
+            <div class="flex items-center gap-3 text-xs font-bold bg-[#F0F7FC] px-3 py-1.5 rounded-full border border-sky-200">
+              <span class="flex items-center gap-1 text-[#0067B1]">
+                <span class="w-3 h-1 bg-[#0067B1] rounded-full inline-block"></span> 🛒 수요(D)
+              </span>
+              <span class="flex items-center gap-1 text-emerald-600">
+                <span class="w-3 h-1 bg-emerald-600 rounded-full inline-block"></span> 🚚 공급(S)
+              </span>
+            </div>
+          </div>
+
+          <!-- POS Monitor Frame -->
+          <div class="bg-[#003E6B] p-2.5 rounded-2xl shadow-inner">
+            <div class="flex items-center justify-between px-2 pb-1.5 text-[10px] font-bold text-sky-200">
+              <span>GS25 POS MONITOR · MARKET GRAPH</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#FFC72C]"></span> LIVE</span>
+            </div>
+            <div class="bg-[#F0F7FC] rounded-xl border border-[#00A9E0]/40 p-2 sm:p-4 relative">
+              <svg id="explore-svg" viewBox="0 0 420 300" class="w-full h-auto max-h-[360px] select-none"></svg>
+            </div>
+          </div>
+
+          <!-- Live Price & Quantity Badges -->
+          <div class="grid grid-cols-2 gap-3 mt-3">
+            <div id="explore-price-badge" class="bg-blue-50 border border-blue-100 rounded-2xl px-4 py-2.5 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-600">균형 가격 (P)</span>
+              <span id="explore-price-val" class="font-display text-lg text-blue-700">변동 없음 (P₁)</span>
+            </div>
+            <div id="explore-qty-badge" class="bg-emerald-50 border border-emerald-100 rounded-2xl px-4 py-2.5 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-600">균형 거래량 (Q)</span>
+              <span id="explore-qty-val" class="font-display text-lg text-emerald-700">변동 없음 (Q₁)</span>
+            </div>
+          </div>
+
+          <!-- Equilibrium E / E' Explanation Card -->
+          <div class="mt-3 bg-[#FFFBEB] border border-dashed border-[#FFC72C] rounded-2xl p-3.5 text-xs text-slate-700 space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1 bg-[#FFC72C] text-[#003E6B] font-bold px-2.5 py-0.5 rounded-full">
+                ● E (시장균형점)
+              </span>
+              <span class="inline-flex items-center gap-1 bg-rose-100 text-rose-800 font-bold px-2.5 py-0.5 rounded-full border border-rose-300">
+                ● E' (새로운 균형점)
+              </span>
+            </div>
+            <p class="leading-relaxed">
+              <b>E(시장균형점)</b>는 수요 곡선(D)과 공급 곡선(S)이 만나는 지점으로, <b>수요량과 공급량이 일치하는 시장균형 상태</b>입니다. 이때 <b>균형가격(P₁)</b>과 <b>균형거래량(Q₁)</b>이 결정됩니다. 이벤트로 곡선이 이동하면 새로운 균형점 <b>E'(P₂, Q₂)</b>가 형성됩니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Panel: Step-by-step Change Process Subtitle Box -->
+      <div class="bg-white rounded-3xl p-5 pos-shadow border-2 border-dashed border-[#00A9E0]/50">
+        <div class="flex items-center gap-2 mb-3 flex-wrap">
+          <span class="bg-[#0067B1] text-white font-display text-sm px-3 py-1 rounded-full">
+            단계별 변화 과정 자막
+          </span>
+          <span id="explore-selected-name" class="text-sm font-bold text-slate-600">
+            왼쪽 이벤트 카드를 눌러보세요!
+          </span>
+        </div>
+
+        <div id="explore-steps-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 2: [실습장] 내가 직접 옮기는 그래프 (미션 퀴즈)
+    ============================================================ -->
+    <section id="section-quiz" class="hidden space-y-5">
+      <!-- Mission Progress Bar -->
+      <div class="bg-white rounded-3xl p-4 pos-shadow border-2 border-blue-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🎯</span>
+          <h2 class="font-display text-xl text-blue-700">그래프 이동 미션</h2>
+          <span id="quiz-progress-text" class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-full">
+            미션 1 / 4
+          </span>
+        </div>
+        <div id="quiz-dots" class="flex items-center gap-2">
+          <!-- Dots populated by JS -->
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: Mission News Card & Controls -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-3xl p-5 pos-shadow border-2 border-yellow-300 relative overflow-hidden">
+            <div class="inline-flex items-center gap-1.5 bg-yellow-200 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
+              <span>📰</span> 속보! 편의점 경제 뉴스
+            </div>
+            <h3 id="quiz-title" class="font-display text-2xl text-slate-800 mb-2 leading-snug">
+              미션 제목
+            </h3>
+            <p id="quiz-story" class="text-sm text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+              미션 내용
+            </p>
+            <div class="mt-3 text-xs font-bold text-blue-700 bg-blue-50 px-3 py-2 rounded-xl border border-blue-100">
+              💡 질문: <span id="quiz-question">질문 내용</span>
+            </div>
+          </div>
+
+          <!-- Interactive Shift Buttons -->
+          <div class="bg-white rounded-3xl p-5 pos-shadow border-2 border-blue-100">
+            <h4 class="font-display text-lg text-slate-700 mb-3 flex items-center gap-1.5">
+              <span>🕹️</span> 어느 곡선을 옮길까요?
+            </h4>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="selectQuizMove('D_LEFT')" id="btn-quiz-D_LEFT"
+                class="quiz-move-btn btn-bounce p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-blue-400 text-left transition cursor-pointer">
+                <div class="text-blue-600 font-display text-base">🛒 수요(D) 왼쪽</div>
+                <div class="text-[11px] text-slate-500 font-medium">수요 감소 (사려는 양↓)</div>
+              </button>
+              <button onclick="selectQuizMove('D_RIGHT')" id="btn-quiz-D_RIGHT"
+                class="quiz-move-btn btn-bounce p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-blue-400 text-left transition cursor-pointer">
+                <div class="text-blue-600 font-display text-base">🛒 수요(D) 오른쪽</div>
+                <div class="text-[11px] text-slate-500 font-medium">수요 증가 (사려는 양↑)</div>
+              </button>
+              <button onclick="selectQuizMove('S_LEFT')" id="btn-quiz-S_LEFT"
+                class="quiz-move-btn btn-bounce p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-400 text-left transition cursor-pointer">
+                <div class="text-emerald-600 font-display text-base">🚚 공급(S) 왼쪽</div>
+                <div class="text-[11px] text-slate-500 font-medium">공급 감소 (팔려는 양↓)</div>
+              </button>
+              <button onclick="selectQuizMove('S_RIGHT')" id="btn-quiz-S_RIGHT"
+                class="quiz-move-btn btn-bounce p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-emerald-400 text-left transition cursor-pointer">
+                <div class="text-emerald-600 font-display text-base">🚚 공급(S) 오른쪽</div>
+                <div class="text-[11px] text-slate-500 font-medium">공급 증가 (팔려는 양↑)</div>
+              </button>
+            </div>
+
+            <div class="flex gap-2.5 mt-4">
+              <button onclick="checkQuizAnswer()"
+                class="btn-bounce flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white font-display text-lg rounded-2xl shadow-md transition cursor-pointer">
+                ✅ 정답 확인
+              </button>
+              <button onclick="nextQuizMission()" id="btn-quiz-next"
+                class="btn-bounce px-5 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-display text-lg rounded-2xl shadow-md transition hidden cursor-pointer">
+                다음 미션 →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Quiz Graph & Feedback -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-3xl p-5 pos-shadow border-2 border-emerald-100">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display text-lg text-slate-800">미션 그래프 미리보기</h3>
+              <span id="quiz-selected-label" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                아직 선택하지 않음
+              </span>
+            </div>
+            <div class="bg-sky-50/70 rounded-2xl border-2 border-sky-100 p-2 sm:p-4">
+              <svg id="quiz-svg" viewBox="0 0 420 300" class="w-full h-auto max-h-[340px] select-none"></svg>
+            </div>
+            <!-- Equilibrium E / E' Explanation Card -->
+            <div class="mt-3 bg-yellow-50/90 border border-yellow-200 rounded-2xl p-3.5 text-xs text-slate-700 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1 bg-yellow-300 text-slate-900 font-bold px-2.5 py-0.5 rounded-full border border-slate-700/20">
+                  ● E (시장균형점)
+                </span>
+                <span class="inline-flex items-center gap-1 bg-rose-100 text-rose-800 font-bold px-2.5 py-0.5 rounded-full border border-rose-300">
+                  ● E' (새로운 균형점)
+                </span>
+              </div>
+              <p class="leading-relaxed">
+                <b>E(시장균형점)</b>는 수요 곡선(D)과 공급 곡선(S)이 만나는 지점으로 수요량과 공급량이 일치하는 상태이며, 이때 <b>균형가격(P₁)</b>과 <b>균형거래량(Q₁)</b>이 결정됩니다. 곡선을 이동시켜 <b>E'(P₂, Q₂)</b>의 변화를 확인해 보세요.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feedback Box -->
+          <div id="quiz-feedback" class="hidden rounded-3xl p-5 pos-shadow border-2 transition-all">
+            <div class="flex items-start gap-3">
+              <div id="quiz-feedback-icon" class="text-3xl">🎉</div>
+              <div>
+                <h4 id="quiz-feedback-title" class="font-display text-xl mb-1">정답이에요!</h4>
+                <p id="quiz-feedback-text" class="text-sm leading-relaxed font-medium"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 3: [글쓰기] 서·논술형 보고서 조립기
+    ============================================================ -->
+    <section id="section-write" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        
+        <!-- Left: Case Selection & Summary Graph -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-3xl p-5 pos-shadow border-2 border-blue-100">
+            <h2 class="font-display text-xl text-blue-700 mb-3 flex items-center gap-2">
+              <span>📂</span> 분석할 사건 선택하기
+            </h2>
+            <div class="grid grid-cols-1 gap-2.5">
+              <button onclick="selectWriteCase('A')" id="btn-case-A"
+                class="btn-bounce p-3.5 rounded-2xl border-2 border-blue-500 bg-blue-50 text-left transition cursor-pointer">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display text-base text-blue-800">사건 A · 유명 인플루언서의 '겹겹이 찹쌀떡' 먹방 화제!</span>
+                  <span class="text-xs font-bold bg-blue-200 text-blue-900 px-2 py-0.5 rounded-full shrink-0">기호 변화</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">구독자 300만 명을 보유한 유명 인플루언서가 편의점 신상 '겹겹이 찹쌀떡'을 극찬하는 영상을 올렸다. 이후 학생들 사이에서 입소문이 퍼지며 해당 상품을 사기 위해 편의점을 찾는 소비자가 급증하고 있다.</p>
+              </button>
+              <button onclick="selectWriteCase('B')" id="btn-case-B"
+                class="btn-bounce p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left transition cursor-pointer">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display text-base text-slate-800">사건 B · 주요 원두 생산국 가뭄·폭우, 편의점 커피값 인상?</span>
+                  <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full shrink-0">자연재해</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">세계적인 커피 원두 생산국인 브라질과 베트남에 기록적인 가뭄과 폭우가 덮쳐 원두 수확량이 크게 줄어들었다. 이로 인해 원두 공급이 감소하면서 편의점 자체 브랜드(PB) 커피와 캔커피 가격이 일제히 오를 조짐을 보이고 있다.</p>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-4 pos-shadow border-2 border-emerald-100">
+            <h3 id="write-graph-title" class="font-display text-base text-slate-700 mb-2 text-center">
+              [사건 A] 요약 그래프 (수요 증가 → D 오른쪽 이동)
+            </h3>
+            <div class="bg-sky-50/70 rounded-2xl border border-sky-100 p-2">
+              <svg id="write-svg" viewBox="0 0 420 300" class="w-full h-auto max-h-[260px] select-none"></svg>
+            </div>
+            <!-- Equilibrium E / E' Explanation Card -->
+            <div class="mt-3 bg-yellow-50/90 border border-yellow-200 rounded-2xl p-3 text-xs text-slate-700 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1 bg-yellow-300 text-slate-900 font-bold px-2 py-0.5 rounded-full border border-slate-700/20">
+                  ● E (시장균형점)
+                </span>
+                <span class="inline-flex items-center gap-1 bg-rose-100 text-rose-800 font-bold px-2 py-0.5 rounded-full border border-rose-300">
+                  ● E' (새로운 균형점)
+                </span>
+              </div>
+              <p class="leading-relaxed">
+                <b>E</b>는 D와 S가 만나 수요량=공급량이 되는 시장균형점으로 <b>(P₁, Q₁)</b>이 결정되며, 이동 후 새로운 균형점 <b>E'(P₂, Q₂)</b>와 비교해 서술하면 더욱 정확해요!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Guided Essay Builder & Real-time Keyword Checker -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 pos-shadow border-2 border-yellow-300 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display text-xl text-slate-800 flex items-center gap-2">
+                <span>📝</span> 서·논술형 보고서 조립기
+              </h2>
+              <p class="text-xs text-slate-500">아래 칸을 채우면 핵심 키워드 칩에 초록색 불이 들어와요!</p>
+            </div>
+            <div class="text-xs font-bold bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-200">
+              키워드 달성: <span id="keyword-count">0</span> / 9
+            </div>
+          </div>
+
+          <!-- Real-time Keyword Chips -->
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500 mb-2">✨ 필수·추천 핵심 키워드 (글에 쓰면 초록색으로 변해요)</div>
+            <div id="keyword-chips" class="flex flex-wrap gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Guided Textareas -->
+          <div class="space-y-3">
+            <div>
+              <label for="write-step1" class="block text-sm font-bold text-blue-700 mb-1">
+                1. 원인 파악 (누구의 변화이며, 어떤 요인 때문인가요?)
+              </label>
+              <textarea id="write-step1" rows="2" oninput="updateKeywordCheck()"
+                placeholder="예: 유명 인플루언서의 먹방으로 소비자의 기호가 변해 겹겹이 찹쌀떡 수요가 증가했다."
+                class="w-full rounded-2xl border-2 border-slate-200 focus:border-blue-400 focus:outline-none p-3 text-sm transition"></textarea>
+            </div>
+            <div>
+              <label for="write-step2" class="block text-sm font-bold text-emerald-700 mb-1">
+                2. 변화 과정 서술 (곡선 이동과 균형가격 변화를 순서대로 써보세요)
+              </label>
+              <textarea id="write-step2" rows="3" oninput="updateKeywordCheck()"
+                placeholder="예: 수요가 증가하면서 수요 곡선(D)이 오른쪽으로 이동하고, 새로운 균형점 E'(P₂, Q₂)가 형성되어 균형가격이 상승하고 거래량이 증가한다."
+                class="w-full rounded-2xl border-2 border-slate-200 focus:border-emerald-400 focus:outline-none p-3 text-sm transition"></textarea>
+            </div>
+            <div>
+              <label for="write-step3" class="block text-sm font-bold text-amber-700 mb-1">
+                3. 장단점 및 나의 의견 / 해결책 제안
+              </label>
+              <textarea id="write-step3" rows="3" oninput="updateKeywordCheck()"
+                placeholder="예: 가격이 상승하면 학생들의 용돈 부담이 커지지만, 편의점에서는 대체재인 다른 디저트 할인 행사를 열거나 재고를 미리 확보해 해결할 수 있다."
+                class="w-full rounded-2xl border-2 border-slate-200 focus:border-amber-400 focus:outline-none p-3 text-sm transition"></textarea>
+            </div>
+          </div>
+
+          <button onclick="openReportModal()"
+            class="btn-bounce w-full py-3.5 bg-gradient-to-r from-blue-600 to-emerald-500 hover:from-blue-700 hover:to-emerald-600 text-white font-display text-xl rounded-2xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>🧾</span> 보고서 완성 & 복사하기
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Receipt-style Report Modal -->
+  <div id="report-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-lg animate-[fadeIn_0.2s_ease-out]">
+      <div class="bg-white rounded-t-3xl p-6 shadow-2xl border-t-8 border-blue-600">
+        <div class="flex items-center justify-between border-b-2 border-dashed border-slate-200 pb-3 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🧾</span>
+            <div>
+              <h3 class="font-display text-lg text-slate-800">여수여고 사회과 서논술형 평가 연계 w. 😊쌤</h3>
+              <p class="text-[11px] text-slate-400">편의점 경제 시뮬레이션 · 수요와 공급 분석 보고서</p>
+            </div>
+          </div>
+          <button onclick="closeReportModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <pre id="report-preview-text" class="whitespace-pre-wrap font-sans text-sm text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200 max-h-[50vh] overflow-y-auto leading-relaxed"></pre>
+
+        <div class="flex items-center gap-2 mt-4">
+          <button onclick="copyReportText()"
+            class="btn-bounce flex-1 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-display text-lg rounded-2xl shadow transition cursor-pointer">
+            📋 클립보드에 복사하기
+          </button>
+          <button onclick="closeReportModal()"
+            class="btn-bounce px-5 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-display text-lg rounded-2xl transition cursor-pointer">
+            닫기
+          </button>
+        </div>
+        <div id="copy-toast" class="hidden mt-2 text-center text-xs font-bold text-emerald-600">
+          ✅ 보고서가 클립보드에 복사되었어요! 과제란에 붙여넣기 하세요.
+        </div>
+        <div class="mt-3 pt-2 border-t border-dashed border-slate-200 text-center text-[10px] text-slate-400 font-medium">
+          여수여고 사회과 서논술형 평가 연계 w. 😊쌤 / 편의점 경제 시뮬레이션
+        </div>
+      </div>
+      <div class="receipt-edge"></div>
+    </div>
+  </div>
+
+  <footer class="text-center py-5 text-xs text-slate-500 font-bold bg-white/60 border-t border-blue-100 mt-6">
+    여수여고 사회과 서논술형 평가 연계 w. 😊쌤 / 편의점 경제 시뮬레이션
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS
+    // =========================================================================
+    const EXPLORE_EVENTS = [
+      {
+        id: 'heatwave',
+        emoji: '🥵',
+        title: '1) 폭염 경보',
+        subtitle: '얼음컵·아이스크림 찾는 손님 폭증!',
+        shift: 'D_RIGHT',
+        promo: 'HOT',
+        badge: '수요 증가',
+        badgeClass: 'bg-sky-100 text-[#0067B1]',
+        steps: [
+          { label: '1. 원인', text: '기록적인 폭염 발생 (기후 변화)' },
+          { label: '2. 수요·공급', text: '얼음컵·아이스크림 수요 증가' },
+          { label: '3. 곡선 이동', text: '수요 곡선(D) 오른쪽(→) 이동' },
+          { label: '4. 시장 변화', text: 'E(P₁,Q₁)→E\'(P₂,Q₂): 가격↑·거래량↑' }
+        ],
+        priceText: '상승 ▲ (P₁ → P₂)',
+        qtyText: '증가 ▲ (Q₁ → Q₂)'
+      },
+      {
+        id: 'sns_trend',
+        emoji: '📱',
+        title: '2) SNS 디저트 대유행',
+        subtitle: '유명 인플루언서가 먹은 편의점 빵 오픈런!',
+        shift: 'D_RIGHT',
+        promo: 'NEW',
+        badge: '수요 증가',
+        badgeClass: 'bg-sky-100 text-[#0067B1]',
+        steps: [
+          { label: '1. 원인', text: 'SNS 유행으로 소비자 선호도 급상승' },
+          { label: '2. 수요·공급', text: '해당 디저트 수요 증가' },
+          { label: '3. 곡선 이동', text: '수요 곡선(D) 오른쪽(→) 이동' },
+          { label: '4. 시장 변화', text: 'E(P₁,Q₁)→E\'(P₂,Q₂): 가격↑·거래량↑' }
+        ],
+        priceText: '상승 ▲ (P₁ → P₂)',
+        qtyText: '증가 ▲ (Q₁ → Q₂)'
+      },
+      {
+        id: 'health_news',
+        emoji: '🦷',
+        title: '3) 아이스크림 비만·충치 뉴스',
+        subtitle: '건강에 안 좋다는 보도로 인기 하락',
+        shift: 'D_LEFT',
+        promo: 'ISSUE',
+        badge: '수요 감소',
+        badgeClass: 'bg-blue-50 text-blue-700',
+        steps: [
+          { label: '1. 원인', text: '건강 우려 뉴스 (선호도 하락)' },
+          { label: '2. 수요·공급', text: '아이스크림 수요 감소' },
+          { label: '3. 곡선 이동', text: '수요 곡선(D) 왼쪽(←) 이동' },
+          { label: '4. 시장 변화', text: 'E(P₁,Q₁)→E\'(P₂,Q₂): 가격↓·거래량↓' }
+        ],
+        priceText: '하락 ▼ (P₁ → P₂)',
+        qtyText: '감소 ▼ (Q₁ → Q₂)'
+      },
+      {
+        id: 'material_cost',
+        emoji: '🌾',
+        title: '4) 밀가루·팜유 가격 급등',
+        subtitle: '컵라면 만드는 재료값이 크게 올랐어요!',
+        shift: 'S_LEFT',
+        promo: 'HOT',
+        badge: '공급 감소',
+        badgeClass: 'bg-rose-100 text-rose-700',
+        steps: [
+          { label: '1. 원인', text: '원자재 가격 상승 → 생산비 증가' },
+          { label: '2. 수요·공급', text: '편의점 컵라면 공급 감소' },
+          { label: '3. 곡선 이동', text: '공급 곡선(S) 왼쪽(←) 이동' },
+          { label: '4. 시장 변화', text: 'E(P₁,Q₁)→E\'(P₂,Q₂): 가격↑·거래량↓' }
+        ],
+        priceText: '상승 ▲ (P₁ → P₂)',
+        qtyText: '감소 ▼ (Q₁ → Q₂)'
+      },
+      {
+        id: 'competitor',
+        emoji: '🏪',
+        title: '5) 맞은편 경쟁 편의점 오픈',
+        subtitle: '우리 동네에 편의점이 하나 더 생겼어요!',
+        shift: 'S_RIGHT',
+        promo: '1+1',
+        badge: '공급 증가',
+        badgeClass: 'bg-emerald-100 text-emerald-700',
+        steps: [
+          { label: '1. 원인', text: '경쟁 점포 오픈 (공급자 수 증가)' },
+          { label: '2. 수요·공급', text: '동네 편의점 상품 공급 증가' },
+          { label: '3. 곡선 이동', text: '공급 곡선(S) 오른쪽(→) 이동' },
+          { label: '4. 시장 변화', text: 'E(P₁,Q₁)→E\'(P₂,Q₂): 가격↓·거래량↑' }
+        ],
+        priceText: '하락 ▼ (P₁ → P₂)',
+        qtyText: '증가 ▲ (Q₁ → Q₂)'
+      },
+      {
+        id: 'tech_auto',
+        emoji: '🤖',
+        title: '6) 도시락 자동화 기술 발전',
+        subtitle: '똑똑한 로봇 공장으로 빠르고 싸게 대량 생산!',
+        shift: 'S_RIGHT',
+        promo: 'NEW',
+        badge: '공급 증가',
+        badgeClass: 'bg-emerald-100 text-emerald-700',
+        steps: [
+          { label: '1. 원인', text: '자동화 기술 혁신 → 생산비 감소' },
+          { label: '2. 수요·공급', text: '편의점 도시락 공급 증가' },
+          { label: '3. 곡선 이동', text: '공급 곡선(S) 오른쪽(→) 이동' },
+          { label: '4. 시장 변화', text: 'E(P₁,Q₁)→E\'(P₂,Q₂): 가격↓·거래량↑' }
+        ],
+        priceText: '하락 ▼ (P₁ → P₂)',
+        qtyText: '증가 ▲ (Q₁ → Q₂)'
+      }
+    ];
+
+    const QUIZ_MISSIONS = [
+      {
+        title: '아이스커피 50% 반값 할인!',
+        story: '편의점에서 시원한 아이스커피를 반값에 할인 판매하기 시작했어요. 시원한 음료를 사러 온 학생들이 아이스크림 대신 아이스커피를 고르고 있답니다.',
+        question: '이때 편의점 [아이스크림] 시장의 그래프는 어떻게 움직일까요?',
+        answer: 'D_LEFT',
+        hintCorrect: '정답이에요! 아이스커피와 아이스크림은 서로 대신할 수 있는 "대체재"예요. 아이스커피가 싸지자 아이스크림을 찾는 수요가 줄어 수요 곡선(D)이 왼쪽으로 이동해요.',
+        hintWrong: '아쉬워요! 아이스커피를 반값에 사면 굳이 아이스크림을 사지 않겠죠? 소비자(사려는 사람)의 마음이 바뀌는 것이니 [수요 곡선(D)]을 왼쪽으로 옮겨보세요.'
+      },
+      {
+        title: '태풍으로 채소값 급등!',
+        story: '큰 태풍이 지나가면서 농작물이 많이 피해를 입었어요. 양상추와 토마토를 구하기 어려워지면서 샐러드 제조 비용이 크게 늘었답니다.',
+        question: '이때 편의점 [샐러드] 시장의 그래프는 어떻게 움직일까요?',
+        answer: 'S_LEFT',
+        hintCorrect: '멋져요! 자연재해로 재료(원자재) 가격이 오르고 생산비가 늘어나면 샐러드를 만들 수 있는 양(공급)이 줄어들어 공급 곡선(S)이 왼쪽으로 이동해요.',
+        hintWrong: '다시 한 번 생각해 볼까요? 채소는 샐러드를 만드는 재료예요. 만드는 쪽(공급자)이 어려워지는 상황이니 [공급 곡선(S)]이 어느 쪽으로 갈지 고민해 보세요!'
+      },
+      {
+        title: '삼각김밥 가격 500원 인상!',
+        story: '학생들이 점심으로 자주 사 먹던 삼각김밥 가격이 갑자기 500원이나 올랐어요. 용돈을 아끼려는 학생들이 삼각김밥 대신 비슷한 가격의 컵라면으로 눈을 돌리고 있어요.',
+        question: '이때 편의점 [컵라면] 시장의 그래프는 어떻게 움직일까요?',
+        answer: 'D_RIGHT',
+        hintCorrect: '완벽해요! 삼각김밥 대신 컵라면을 먹는 것은 "대체재" 관계예요. 삼각김밥이 비싸지자 컵라면을 찾는 수요가 늘어 수요 곡선(D)이 오른쪽으로 이동해요.',
+        hintWrong: '조금 더 생각해 볼까요? 삼각김밥 가격이 올라서 학생들이 대신 컵라면을 많이 사려고 해요. 사려는 양(수요)이 늘어나는 상황이에요!'
+      },
+      {
+        title: '두근두근 여름 방학 시작!',
+        story: '드디어 여름 방학이 시작되었어요! 낮 시간에도 학원 가기 전후로 편의점을 찾는 청소년 손님 수가 평소보다 훨씬 많아졌답니다.',
+        question: '이때 편의점 [간식] 시장의 그래프는 어떻게 움직일까요?',
+        answer: 'D_RIGHT',
+        hintCorrect: '정답이에요! 간식을 사려는 소비자 수가 늘어나면 수요가 증가해요. 그래서 수요 곡선(D)이 오른쪽으로 이동하고 가격과 거래량이 모두 늘어난답니다.',
+        hintWrong: '아쉬워요! 편의점에 간식을 사러 오는 손님(소비자)이 많아지는 상황이에요. [수요 곡선(D)]을 어느 쪽으로 움직여야 할까요?'
+      }
+    ];
+
+    const WRITE_CASES = {
+      A: {
+        title: "사건 A: 유명 인플루언서의 '겹겹이 찹쌀떡' 먹방 화제!",
+        graphLabel: '[사건 A] 요약 그래프 (수요 증가 → D 오른쪽 이동)',
+        shift: 'D_RIGHT'
+      },
+      B: {
+        title: '사건 B: 주요 원두 생산국 가뭄·폭우, 편의점 커피값 인상?',
+        graphLabel: '[사건 B] 요약 그래프 (공급 감소 → S 왼쪽 이동)',
+        shift: 'S_LEFT'
+      }
+    };
+
+    const KEYWORDS = ['수요', '공급', '기호', '자연재해', '원두', '균형가격', '대체재', '상승', '하락'];
+
+    // App State
+    let currentExploreShift = 'NONE';
+    let currentQuizIndex = 0;
+    let currentQuizMove = 'NONE';
+    let quizResults = [null, null, null, null];
+    let currentWriteCase = 'A';
+
+    // =========================================================================
+    // 2. REUSABLE SVG SUPPLY & DEMAND GRAPH RENDERER
+    // =========================================================================
+    function renderGraph(svgId, shiftType) {
+      const svg = document.getElementById(svgId);
+      if (!svg) return;
+
+      // Coordinates in viewBox="0 0 420 300"
+      // Axes: X from 60 to 380, Y from 30 to 250
+      const eX = 220; // Original Equilibrium X
+      const eY = 140; // Original Equilibrium Y
+      const delta = 64; // Shift horizontal distance
+
+      // Original Demand (D): (120, 40) -> (320, 240)
+      // Original Supply (S): (120, 240) -> (320, 40)
+      let shiftD = 0;
+      let shiftS = 0;
+      if (shiftType === 'D_RIGHT') shiftD = delta;
+      if (shiftType === 'D_LEFT') shiftD = -delta;
+      if (shiftType === 'S_RIGHT') shiftS = delta;
+      if (shiftType === 'S_LEFT') shiftS = -delta;
+
+      // Calculate new equilibrium intersection
+      // D: y = (x - shiftD) - 80   | S: y = -(x - shiftS) + 360
+      // Solving: 2x = 440 + shiftD + shiftS => x = 220 + (shiftD + shiftS)/2
+      // y = 140 - shiftD/2 + shiftS/2
+      const hasShift = shiftType !== 'NONE';
+      const newEX = eX + (shiftD + shiftS) / 2;
+      const newEY = eY - shiftD / 2 + shiftS / 2;
+
+      const isDShift = shiftD !== 0;
+      const isSShift = shiftS !== 0;
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="arrowBlue-${svgId}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
+          </marker>
+          <marker id="arrowGreen-${svgId}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981" />
+          </marker>
+          <marker id="arrowAxis-${svgId}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+          </marker>
+        </defs>
+
+        <!-- Grid Lines -->
+        <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3">
+          <line x1="60" y1="80" x2="370" y2="80" />
+          <line x1="60" y1="140" x2="370" y2="140" />
+          <line x1="60" y1="200" x2="370" y2="200" />
+          <line x1="150" y1="35" x2="150" y2="250" />
+          <line x1="220" y1="35" x2="220" y2="250" />
+          <line x1="290" y1="35" x2="290" y2="250" />
+        </g>
+
+        <!-- Axes -->
+        <line x1="60" y1="250" x2="385" y2="250" stroke="#475569" stroke-width="2.5" marker-end="url(#arrowAxis-${svgId})" />
+        <line x1="60" y1="250" x2="60" y2="22" stroke="#475569" stroke-width="2.5" marker-end="url(#arrowAxis-${svgId})" />
+
+        <!-- Axis Labels -->
+        <text x="52" y="20" text-anchor="end" font-size="13" font-weight="800" fill="#1E293B">가격 (P)</text>
+        <text x="392" y="272" text-anchor="end" font-size="13" font-weight="800" fill="#1E293B">수량 (Q)</text>
+        <text x="48" y="264" text-anchor="end" font-size="12" font-weight="700" fill="#64748B">0</text>
+
+        <!-- Original Equilibrium Dashed Guides -->
+        <line x1="60" y1="${eY}" x2="${eX}" y2="${eY}" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4" />
+        <line x1="${eX}" y1="${eY}" x2="${eX}" y2="250" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4" />
+        <text x="52" y="${eY + 4}" text-anchor="end" font-size="12" font-weight="800" fill="#64748B">P₁</text>
+        <text x="${eX}" y="268" text-anchor="middle" font-size="12" font-weight="800" fill="#64748B">Q₁</text>
+
+        <!-- Original Demand Curve (D) -->
+        <line x1="120" y1="40" x2="320" y2="240"
+              stroke="#2563EB" stroke-width="${isDShift ? '2.5' : '4'}"
+              stroke-dasharray="${isDShift ? '6,5' : 'none'}"
+              opacity="${isDShift ? '0.45' : '1'}"
+              stroke-linecap="round" />
+        <text x="326" y="242" font-size="14" font-weight="900" fill="#2563EB" opacity="${isDShift ? '0.55' : '1'}">D</text>
+        <text x="98" y="38" font-size="15">🛒</text>
+
+        <!-- Original Supply Curve (S) -->
+        <line x1="120" y1="240" x2="320" y2="40"
+              stroke="#10B981" stroke-width="${isSShift ? '2.5' : '4'}"
+              stroke-dasharray="${isSShift ? '6,5' : 'none'}"
+              opacity="${isSShift ? '0.45' : '1'}"
+              stroke-linecap="round" />
+        <text x="326" y="42" font-size="14" font-weight="900" fill="#10B981" opacity="${isSShift ? '0.55' : '1'}">S</text>
+        <text x="96" y="244" font-size="15">🚚</text>
+
+        <!-- Shifted Demand Curve (D') -->
+        <g class="curve-transition" style="transform: translateX(${shiftD}px); opacity: ${isDShift ? 1 : 0};">
+          <line x1="120" y1="40" x2="320" y2="240" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round" />
+          <text x="326" y="242" font-size="15" font-weight="900" fill="#1D4ED8">D'</text>
+        </g>
+
+        <!-- Shifted Supply Curve (S') -->
+        <g class="curve-transition" style="transform: translateX(${shiftS}px); opacity: ${isSShift ? 1 : 0};">
+          <line x1="120" y1="240" x2="320" y2="40" stroke="#10B981" stroke-width="4.5" stroke-linecap="round" />
+          <text x="326" y="42" font-size="15" font-weight="900" fill="#047857">S'</text>
+        </g>
+
+        <!-- Shift Arrow -->
+        ${isDShift ? `
+          <line x1="${shiftD > 0 ? 255 : 245}" y1="170" x2="${shiftD > 0 ? 305 : 195}" y2="170"
+                stroke="#2563EB" stroke-width="3" marker-end="url(#arrowBlue-${svgId})" />
+        ` : ''}
+        ${isSShift ? `
+          <line x1="${shiftS > 0 ? 255 : 245}" y1="100" x2="${shiftS > 0 ? 305 : 195}" y2="100"
+                stroke="#10B981" stroke-width="3" marker-end="url(#arrowGreen-${svgId})" />
+        ` : ''}
+
+        <!-- Original Equilibrium Dot (E) -->
+        <circle cx="${eX}" cy="${eY}" r="${hasShift ? 5 : 7}" fill="${hasShift ? '#94A3B8' : '#FACC15'}" stroke="#1E293B" stroke-width="2" />
+        <text x="${eX - 16}" y="${eY - 8}" font-size="13" font-weight="900" fill="${hasShift ? '#64748B' : '#1E293B'}">E</text>
+
+        <!-- New Equilibrium Dot (E') & Guides -->
+        ${hasShift ? `
+          <line x1="60" y1="${newEY}" x2="${newEX}" y2="${newEY}" stroke="#F43F5E" stroke-width="2" stroke-dasharray="4,3" />
+          <line x1="${newEX}" y1="${newEY}" x2="${newEX}" y2="250" stroke="#F43F5E" stroke-width="2" stroke-dasharray="4,3" />
+          <text x="52" y="${newEY + 4}" text-anchor="end" font-size="13" font-weight="900" fill="#E11D48">P₂</text>
+          <text x="${newEX}" y="268" text-anchor="middle" font-size="13" font-weight="900" fill="#E11D48">Q₂</text>
+          <circle cx="${newEX}" cy="${newEY}" r="7.5" fill="#FACC15" stroke="#E11D48" stroke-width="2.5" />
+          <text x="${newEX + 11}" y="${newEY - 6}" font-size="14" font-weight="900" fill="#E11D48">E'</text>
+        ` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // 3. TAB SWITCHING
+    // =========================================================================
+    function switchTab(tab) {
+      const tabs = ['explore', 'quiz', 'write'];
+      tabs.forEach(t => {
+        document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          btn.className = 'tab-btn flex-1 md:flex-none min-w-fit whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 bg-[#FFC72C] text-[#003E6B] shadow-sm cursor-pointer';
+        } else {
+          btn.className = 'tab-btn flex-1 md:flex-none min-w-fit whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 text-white hover:bg-white/15 cursor-pointer';
+        }
+      });
+
+      // Ensure SVGs render cleanly on tab switch
+      if (tab === 'explore') renderGraph('explore-svg', currentExploreShift);
+      if (tab === 'quiz') renderGraph('quiz-svg', currentQuizMove);
+      if (tab === 'write') renderGraph('write-svg', WRITE_CASES[currentWriteCase].shift);
+    }
+
+    // =========================================================================
+    // 4. EXPLORE MODE FUNCTIONS
+    // =========================================================================
+    function initExplore() {
+      const container = document.getElementById('event-cards-container');
+      container.innerHTML = EXPLORE_EVENTS.map(ev => {
+        const promoColor = ev.promo === 'HOT'
+          ? 'bg-rose-500 text-white'
+          : ev.promo === '1+1'
+          ? 'bg-[#FFC72C] text-[#003E6B]'
+          : ev.promo === 'NEW'
+          ? 'bg-[#00A9E0] text-white'
+          : 'bg-slate-600 text-white';
+
+        return `
+        <button onclick="selectExploreEvent('${ev.id}')" id="ev-card-${ev.id}"
+          class="ev-card btn-bounce w-full text-left p-3 rounded-2xl border-2 border-slate-100 bg-[#F0F7FC]/60 hover:border-[#00A9E0] hover:bg-sky-50 transition flex items-center gap-3 cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-xl shrink-0 border border-sky-100 relative">
+            ${ev.emoji}
+            <span class="absolute -top-1.5 -right-1.5 text-[8px] font-black px-1.5 py-0.5 rounded-full leading-none shadow-sm ${promoColor}">
+              ${ev.promo}
+            </span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-sm sm:text-base text-slate-800 truncate">${ev.title}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${ev.badgeClass}">${ev.badge}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 truncate mt-0.5">${ev.subtitle}</p>
+          </div>
+        </button>
+      `;
+      }).join('');
+
+      resetExplore();
+    }
+
+    function selectExploreEvent(id) {
+      const ev = EXPLORE_EVENTS.find(e => e.id === id);
+      if (!ev) return;
+
+      currentExploreShift = ev.shift;
+      renderGraph('explore-svg', ev.shift);
+
+      // Highlight selected card
+      document.querySelectorAll('.ev-card').forEach(btn => {
+        btn.classList.remove('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200');
+        btn.classList.add('border-slate-100', 'bg-slate-50');
+      });
+      const activeBtn = document.getElementById(`ev-card-${id}`);
+      activeBtn.classList.remove('border-slate-100', 'bg-slate-50');
+      activeBtn.classList.add('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200');
+
+      // Update labels
+      document.getElementById('explore-graph-title').textContent = `${ev.emoji} ${ev.title}`;
+      document.getElementById('explore-selected-name').textContent = ev.subtitle;
+      document.getElementById('explore-price-val').textContent = ev.priceText;
+      document.getElementById('explore-qty-val').textContent = ev.qtyText;
+
+      // Update step-by-step boxes
+      const stepsContainer = document.getElementById('explore-steps-container');
+      stepsContainer.innerHTML = ev.steps.map((s, idx) => `
+        <div class="bg-white rounded-2xl p-3 border-2 border-slate-100 shadow-sm relative">
+          <div class="text-[11px] font-extrabold text-blue-600 mb-1">${s.label}</div>
+          <div class="text-sm font-bold text-slate-800">${s.text}</div>
+          ${idx < 3 ? '<span class="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 text-yellow-500 font-black z-10 text-lg">▶</span>' : ''}
+        </div>
+      `).join('');
+    }
+
+    function resetExplore() {
+      currentExploreShift = 'NONE';
+      renderGraph('explore-svg', 'NONE');
+      document.querySelectorAll('.ev-card').forEach(btn => {
+        btn.classList.remove('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200');
+        btn.classList.add('border-slate-100', 'bg-slate-50');
+      });
+      document.getElementById('explore-graph-title').textContent = '현재 상태: 기본 균형 (E)';
+      document.getElementById('explore-selected-name').textContent = '왼쪽 이벤트 카드를 눌러보세요!';
+      document.getElementById('explore-price-val').textContent = '변동 없음 (P₁)';
+      document.getElementById('explore-qty-val').textContent = '변동 없음 (Q₁)';
+
+      document.getElementById('explore-steps-container').innerHTML = `
+        <div class="bg-white rounded-2xl p-3 border-2 border-dashed border-slate-200 text-center col-span-full text-sm text-slate-500 font-medium">
+          👆 위에서 편의점 이벤트 카드를 선택하면 <b>원인 → 수요·공급 변화 → 곡선 이동 → 가격·거래량 변동</b> 과정이 여기에 나타나요!
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. QUIZ MISSION FUNCTIONS
+    // =========================================================================
+    function renderQuizMission() {
+      const m = QUIZ_MISSIONS[currentQuizIndex];
+      currentQuizMove = 'NONE';
+      renderGraph('quiz-svg', 'NONE');
+
+      document.getElementById('quiz-progress-text').textContent = `미션 ${currentQuizIndex + 1} / ${QUIZ_MISSIONS.length}`;
+      document.getElementById('quiz-title').textContent = m.title;
+      document.getElementById('quiz-story').textContent = m.story;
+      document.getElementById('quiz-question').textContent = m.question;
+      document.getElementById('quiz-selected-label').textContent = '아직 선택하지 않음';
+
+      // Dots
+      document.getElementById('quiz-dots').innerHTML = QUIZ_MISSIONS.map((_, i) => {
+        let color = 'bg-slate-200';
+        if (quizResults[i] === true) color = 'bg-emerald-500';
+        else if (quizResults[i] === false) color = 'bg-rose-400';
+        else if (i === currentQuizIndex) color = 'bg-blue-500 ring-2 ring-blue-200';
+        return `<span class="w-3.5 h-3.5 rounded-full ${color} transition"></span>`;
+      }).join('');
+
+      // Reset buttons
+      document.querySelectorAll('.quiz-move-btn').forEach(btn => {
+        btn.classList.remove('border-blue-500', 'border-emerald-500', 'bg-blue-50', 'bg-emerald-50', 'ring-2', 'ring-blue-200', 'ring-emerald-200');
+        btn.classList.add('border-slate-200', 'bg-slate-50');
+      });
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('btn-quiz-next').classList.add('hidden');
+    }
+
+    function selectQuizMove(move) {
+      currentQuizMove = move;
+      renderGraph('quiz-svg', move);
+
+      const labels = {
+        D_LEFT: '수요(D) 왼쪽 이동 (수요 감소)',
+        D_RIGHT: '수요(D) 오른쪽 이동 (수요 증가)',
+        S_LEFT: '공급(S) 왼쪽 이동 (공급 감소)',
+        S_RIGHT: '공급(S) 오른쪽 이동 (공급 증가)'
+      };
+      document.getElementById('quiz-selected-label').textContent = labels[move];
+
+      document.querySelectorAll('.quiz-move-btn').forEach(btn => {
+        btn.classList.remove('border-blue-500', 'border-emerald-500', 'bg-blue-50', 'bg-emerald-50', 'ring-2', 'ring-blue-200', 'ring-emerald-200');
+        btn.classList.add('border-slate-200', 'bg-slate-50');
+      });
+      const isD = move.startsWith('D');
+      const active = document.getElementById(`btn-quiz-${move}`);
+      active.classList.remove('border-slate-200', 'bg-slate-50');
+      active.classList.add(
+        isD ? 'border-blue-500' : 'border-emerald-500',
+        isD ? 'bg-blue-50' : 'bg-emerald-50',
+        'ring-2',
+        isD ? 'ring-blue-200' : 'ring-emerald-200'
+      );
+    }
+
+    function checkQuizAnswer() {
+      const fb = document.getElementById('quiz-feedback');
+      const fbIcon = document.getElementById('quiz-feedback-icon');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      const fbText = document.getElementById('quiz-feedback-text');
+
+      if (currentQuizMove === 'NONE') {
+        fb.className = 'rounded-3xl p-5 pos-shadow border-2 bg-yellow-50 border-yellow-300 text-yellow-900';
+        fbIcon.textContent = '🤔';
+        fbTitle.textContent = '먼저 곡선을 선택해 주세요!';
+        fbText.textContent = '왼쪽의 4가지 버튼 중 하나를 눌러 그래프를 움직인 뒤 정답을 확인해 보세요.';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      const m = QUIZ_MISSIONS[currentQuizIndex];
+      const isCorrect = currentQuizMove === m.answer;
+      quizResults[currentQuizIndex] = isCorrect;
+
+      if (isCorrect) {
+        fb.className = 'rounded-3xl p-5 pos-shadow border-2 bg-emerald-50 border-emerald-300 text-emerald-900';
+        fbIcon.textContent = '🎉';
+        fbTitle.textContent = '딩동댕! 정확해요!';
+        fbText.textContent = m.hintCorrect;
+        document.getElementById('btn-quiz-next').classList.remove('hidden');
+        document.getElementById('btn-quiz-next').textContent =
+          currentQuizIndex < QUIZ_MISSIONS.length - 1 ? '다음 미션 →' : '처음부터 다시 🔄';
+      } else {
+        fb.className = 'rounded-3xl p-5 pos-shadow border-2 bg-rose-50 border-rose-300 text-rose-900';
+        fbIcon.textContent = '💡';
+        fbTitle.textContent = '아쉬워요! 다시 도전해 볼까요?';
+        fbText.textContent = m.hintWrong;
+      }
+      fb.classList.remove('hidden');
+
+      // Update dot color
+      document.getElementById('quiz-dots').innerHTML = QUIZ_MISSIONS.map((_, i) => {
+        let color = 'bg-slate-200';
+        if (quizResults[i] === true) color = 'bg-emerald-500';
+        else if (quizResults[i] === false) color = 'bg-rose-400';
+        else if (i === currentQuizIndex) color = 'bg-blue-500 ring-2 ring-blue-200';
+        return `<span class="w-3.5 h-3.5 rounded-full ${color} transition"></span>`;
+      }).join('');
+    }
+
+    function nextQuizMission() {
+      currentQuizIndex = (currentQuizIndex + 1) % QUIZ_MISSIONS.length;
+      if (currentQuizIndex === 0) quizResults = [null, null, null, null];
+      renderQuizMission();
+    }
+
+    // =========================================================================
+    // 6. REPORT BUILDER FUNCTIONS
+    // =========================================================================
+    function initWriteTab() {
+      updateKeywordCheck();
+      renderGraph('write-svg', WRITE_CASES[currentWriteCase].shift);
+    }
+
+    function selectWriteCase(caseId) {
+      currentWriteCase = caseId;
+      const c = WRITE_CASES[caseId];
+      document.getElementById('write-graph-title').textContent = c.graphLabel;
+      renderGraph('write-svg', c.shift);
+
+      const btnA = document.getElementById('btn-case-A');
+      const btnB = document.getElementById('btn-case-B');
+      if (caseId === 'A') {
+        btnA.className = 'btn-bounce p-3.5 rounded-2xl border-2 border-blue-500 bg-blue-50 text-left transition cursor-pointer';
+        btnB.className = 'btn-bounce p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left transition cursor-pointer';
+      } else {
+        btnB.className = 'btn-bounce p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left transition cursor-pointer';
+        btnA.className = 'btn-bounce p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 text-left transition cursor-pointer';
+      }
+    }
+
+    function updateKeywordCheck() {
+      const combined = [
+        document.getElementById('write-step1').value,
+        document.getElementById('write-step2').value,
+        document.getElementById('write-step3').value
+      ].join(' ');
+
+      let count = 0;
+      document.getElementById('keyword-chips').innerHTML = KEYWORDS.map(word => {
+        const found = combined.includes(word);
+        if (found) count++;
+        return `
+          <span class="px-3 py-1 rounded-full text-xs font-bold border transition-all flex items-center gap-1 ${
+            found
+              ? 'bg-emerald-500 text-white border-emerald-600 shadow-sm scale-105'
+              : 'bg-white text-slate-500 border-slate-200'
+          }">
+            ${found ? '✓' : '○'} ${word}
+          </span>
+        `;
+      }).join('');
+
+      document.getElementById('keyword-count').textContent = count;
+    }
+
+    function openReportModal() {
+      const s1 = document.getElementById('write-step1').value.trim() || '(작성 전)';
+      const s2 = document.getElementById('write-step2').value.trim() || '(작성 전)';
+      const s3 = document.getElementById('write-step3').value.trim() || '(작성 전)';
+      const c = WRITE_CASES[currentWriteCase];
+
+      const report =
+`[여수여고 사회과 서논술형 평가 연계 w. 😊쌤 / 편의점 경제 시뮬레이션]
+■ 선택한 사건: ${c.title}
+
+1. 원인 파악
+${s1}
+
+2. 변화 과정 서술 (곡선 이동 및 균형가격)
+${s2}
+
+3. 장단점 및 나의 의견 / 해결책
+${s3}
+
+* 작성 완료: ${document.getElementById('keyword-count').textContent}/${KEYWORDS.length}개 핵심 키워드 활용`;
+
+      document.getElementById('report-preview-text').textContent = report;
+      document.getElementById('copy-toast').classList.add('hidden');
+      const modal = document.getElementById('report-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReportModal() {
+      const modal = document.getElementById('report-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyReportText() {
+      const text = document.getElementById('report-preview-text').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('copy-toast').classList.remove('hidden');
+      } catch (e) {
+        console.error('복사 실패:', e);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Initialize everything on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initExplore();
+      renderQuizMission();
+      initWriteTab();
+    });
+  </script>
+</body>
+</html>
